@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krishna Aghori - Astrologer</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+  body { background:#f7f7f7; color:#333; position:relative; }
+
+  /* Header */
+  header {
+    background:#4b02c8; 
+    color:#fff; 
+    padding:15px 50px; 
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center; 
+    position:sticky; 
+    top:0; 
+    z-index:1000;
+  }
+  header h1 { font-size:24px; font-weight:bold; }
+
+  nav ul {
+    list-style:none; 
+    display:flex; 
+    gap:25px;
+  }
+  nav ul li a {
+    text-decoration:none; 
+    color:#fff; 
+    font-weight:bold; 
+    transition:0.3s;
+  }
+  nav ul li a:hover { color:#ffd700; }
+
+  /* Hamburger */
+  .hamburger {
+    display:none; 
+    flex-direction:column; 
+    cursor:pointer; 
+    gap:5px;
+  }
+  .hamburger div { width:25px; height:3px; background:#fff; }
+
+  /* Hero Section */
+  .hero {
+    background:url('./images/hero1final.png') no-repeat center/cover;
+    height:100vh; 
+    display:flex; 
+    justify-content:center; 
+    align-items:center;
+    text-align:center; 
+    color:#fff; 
+    position:relative; 
+    padding:0 20px;
+  }
+  .hero::after {
+    content:""; 
+    position:absolute; 
+    top:0; left:0; right:0; bottom:0; 
+    background:rgba(0,0,0,0.5);
+  }
+  .hero-content { position:relative; z-index:1; max-width:800px; }
+  .hero h2 { font-size:48px; margin-bottom:20px; }
+  .hero p { font-size:20px; margin-bottom:15px; line-height:1.5; }
+  .btn {
+    background:#ffd700; 
+    padding:12px 30px; 
+    border-radius:25px; 
+    text-decoration:none; 
+    color:#000; 
+    font-weight:bold; 
+    transition:0.3s;
+  }
+  .btn:hover { background:#fff; }
+
+  /* Sections */
+  section {
+    padding:80px 50px; 
+    text-align:center;
+  }
+  section h2 {
+    font-size:32px; 
+    margin-bottom:25px; 
+    color:#bc05bc;
+  }
+  section p {
+    max-width:700px; 
+    margin:0 auto 40px; 
+    line-height:1.6;
+  }
+
+  /* Gallery */
+  .gallery {
+    display:grid; 
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); 
+    gap:20px;
+  }
+  .gallery img {
+    width:100%; 
+    height:250px; 
+    object-fit:cover; 
+    border-radius:10px; 
+    box-shadow:0 4px 12px rgba(0,0,0,0.15); 
+    transition:transform 0.3s;
+  }
+  .gallery img:hover { transform:scale(1.05); }
+
+  /* Contact Form */
+  .contact-form {
+    max-width:600px; 
+    margin:0 auto; 
+    text-align:left;
+  }
+  .contact-form input, .contact-form textarea {
+    width:100%; 
+    padding:12px; 
+    margin:10px 0; 
+    border:1px solid #ccc; 
+    border-radius:5px;
+  }
+  .contact-form button {
+    background:#4b02c8; 
+    color:#fff; 
+    border:none; 
+    padding:12px 25px; 
+    border-radius:25px; 
+    cursor:pointer; 
+    transition:0.3s;
+  }
+  .contact-form button:hover { background:#ffd700; color:#000; }
+
+  /* Contact Details */
+  .contact-details {
+    margin-top:20px;
+    text-align:center;
+    font-weight:bold;
+    color:#4b02c8;
+  }
+  .contact-details p { margin:5px 0; }
+
+  /* Footer */
+  footer {
+  background:#2e004f; 
+  color:#fff; 
+  padding:40px 50px 20px; 
+  font-size:14px;
+}
+
+.footer-container {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:30px;
+}
+
+.footer-brand, .footer-links, .footer-contact {
+  flex:1 1 250px;
+}
+
+.footer-logo {
+  width:50px;
+  height:auto;
+  margin-bottom:10px;
+  border-radius:50%;
+}
+
+.footer-links ul {
+  list-style:none;
+  padding:0;
+}
+
+.footer-links ul li {
+  margin:8px 0;
+}
+
+.footer-links ul li a {
+  color:#fff;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.footer-links ul li a:hover {
+  color:#ffd700;
+}
+
+.footer-contact p {
+  margin:5px 0;
+}
+
+.footer-bottom {
+  text-align:center;
+  margin-top:20px;
+  border-top:1px solid rgba(255,255,255,0.2);
+  padding-top:15px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .footer-container {
+    flex-direction:column;
+    text-align:center;
+    gap:20px;
+  }
+}
+
+
+  /* WhatsApp Button */
+  .whatsapp-button {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:#fff;
+    border-radius:50px;
+    padding:12px 20px;
+    font-weight:bold;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.2);
+    z-index:1000;
+    transition:0.3s;
+  }
+  .whatsapp-button:hover { background:#128C7E; }
+
+  /* Mobile */
+  @media(max-width:768px){
+    header { flex-wrap:wrap; padding:15px 20px; }
+    nav { width:100%; }
+    nav ul {
+      flex-direction:column; 
+      display:none; 
+      width:100%; 
+      background:#4b02c8; 
+      padding:10px 0;
+    }
+    nav ul li { margin:10px 0; text-align:center; }
+    .hamburger { display:flex; }
+    .hero h2 { font-size:36px; }
+    .hero p { font-size:18px; }
+    section { padding:60px 20px; }
+    section h2 { font-size:28px; }
+    .gallery img { height:180px; }
+  }
+
+  @media(max-width:480px){
+    .hero h2 { font-size:28px; }
+    .hero p { font-size:16px; }
+    .btn { padding:10px 20px; font-size:14px; }
+    section h2 { font-size:24px; }
+  }
+
+  
+.logo {
+  width:50px; /* adjust as needed */
+  height:auto;
+  border-radius:50%; /* optional */
+}
+
+/* Adjust header spacing on mobile */
+@media(max-width:768px){
+  .logo-container { margin-bottom:10px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <img src="./images/logo.png" alt="Krishna Aghori Logo" class="logo">
+  <h1>Krishna Aghori</h1>
+  <div class="hamburger" id="hamburger">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+  <nav>
+    <ul id="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <h2>Welcome to Krishna Aghori</h2>
+    <p>Get Accurate Astrology Solutions Directly from Mahakal Nagri – Ujjain.</p>
+    <p>Unlock Your Life’s Path with Wisdom, Clarity, and Divine Insight.</p>
+    <a href="#contact" class="btn">Book a Consultation</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p>Renowned astrologer <strong>Krishna Aghori</strong> from Ujjain Mahakal guides you through life’s journey with accurate, personalized astrology. Combining ancient wisdom with modern insights, he helps you unlock your strengths, overcome challenges, and make confident life decisions. Let the stars lead your way to clarity and fulfillment.</p>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <img src="./images/1.jpeg" alt="Astrology 1">
+    <img src="./images/2.jpeg" alt="Astrology 2">
+    <img src="./images/3.jpeg" alt="Astrology 3">
+    <img src="./images/4.jpeg" alt="Astrology 4">
+    <img src="./images/5.jpeg" alt="Astrology 5">
+    <img src="./images/6.jpeg" alt="Astrology 6">
+    <img src="./images/7.jpeg" alt="Astrology 7">
+    <img src="./images/8.jpeg" alt="Astrology 8">
+    <img src="./images/9.jpeg" alt="Astrology 9">
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <div class="contact-form">
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+  <div class="contact-details">
+    <p>📞 +91-9549002131</p>
+    <p>🏠 Mahakal Nagri, Ujjain, MP, India</p>
+    <p>🌐 International Astrologer</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-container">
+    <!-- Logo and Brand -->
+    <div class="footer-brand">
+      <img src="./images/logo.png" alt="Krishna Aghori Logo" class="footer-logo">
+      <h3>Krishna Aghori</h3>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Details -->
+    <div class="footer-contact">
+      <h4>Contact Us</h4>
+      <p>📞 +91-9549002131</p>
+      <p>🏠 Mahakal Nagri, Ujjain, MP, India</p>
+      <p>🌐 International Astrologer</p>
+      <p>💬 <a href="https://wa.me/919549002131" target="_blank" style="color:#25D366; text-decoration:none;">WhatsApp</a></p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 Krishna Aghori. All Rights Reserved.</p>
+  </div>
+</footer>
+
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/919549002131" class="whatsapp-button" target="_blank">
+  <span>💬 WhatsApp</span>
+</a>
+
+<script>
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
+
+hamburger.addEventListener('click', () => {
+  navLinks.style.display = navLinks.style.display === "flex" ? "none" : "flex";
+});
+</script>
+
+</body>
+</html>
