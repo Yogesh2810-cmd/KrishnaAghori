@@ -6,11 +6,11 @@
 <title>Krishna Aghori - Astrologer</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
-  body { background:#f7f7f7; color:#333; position:relative; }
+  body { background:#100f0f; color:#333; position:relative; }
 
   /* Header */
   header {
-    background:#4b02c8; 
+    background:#000000; 
     color:#fff; 
     padding:15px 50px; 
     display:flex; 
@@ -46,7 +46,7 @@
 
   /* Hero Section */
   .hero {
-    background:url('./images/hero1final.png') no-repeat center/cover;
+    background:url('./images/aghoridesktop.png') no-repeat center/cover;
     height:100vh; 
     display:flex; 
     justify-content:center; 
@@ -84,7 +84,7 @@
   section h2 {
     font-size:32px; 
     margin-bottom:25px; 
-    color:#bc05bc;
+    color:#ffd700;
   }
   section p {
     max-width:700px; 
@@ -95,12 +95,12 @@
   /* Gallery */
   .gallery {
     display:grid; 
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); 
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); 
     gap:20px;
   }
   .gallery img {
     width:100%; 
-    height:250px; 
+    height:auto; 
     object-fit:cover; 
     border-radius:10px; 
     box-shadow:0 4px 12px rgba(0,0,0,0.15); 
@@ -137,13 +137,13 @@
     margin-top:20px;
     text-align:center;
     font-weight:bold;
-    color:#4b02c8;
+    color:#ffd700;
   }
   .contact-details p { margin:5px 0; }
 
   /* Footer */
   footer {
-  background:#2e004f; 
+  background:#410000; 
   color:#fff; 
   padding:20px 20px 20px; 
   font-size:14px;
@@ -196,7 +196,7 @@
   border-top:1px solid rgba(255,255,255,0.2);
   padding-top:15px;
 }footer {
-  background:#2e004f; 
+  background:#DAA520; 
   color:#fff; 
   padding:10px 10px 10px; 
   font-size:14px;
@@ -270,6 +270,8 @@
     text-align:center;
     gap:20px;
   }
+  .hero {
+    background:url('./images/aghori.png') no-repeat center/cover;}
 }
 
 
@@ -301,7 +303,7 @@
       flex-direction:column; 
       display:none; 
       width:100%; 
-      background:#4b02c8; 
+      background:#535353; 
       padding:10px 0;
     }
     nav ul li { margin:10px 0; text-align:center; }
@@ -310,7 +312,7 @@
     .hero p { font-size:18px; }
     section { padding:60px 20px; }
     section h2 { font-size:28px; }
-    .gallery img { height:180px; }
+    .gallery img { height:auto; }
   }
 
   @media(max-width:480px){
@@ -358,9 +360,50 @@
     <h2>Welcome to Krishna Aghori</h2>
     <p>Get Accurate Astrology Solutions Directly from Mahakal Nagri – Ujjain.</p>
     <p>Unlock Your Life’s Path with Wisdom, Clarity, and Divine Insight.</p>
-    <a href="#contact" class="btn">Book a Consultation</a>
+    <a href="https://wa.me/919549002131" target="_blank" class="btn">Book a Consultation</a>
   </div>
 </section>
+
+
+<!-- ===== Service Section Start ===== -->
+<section id="services" style="background:#202120; padding:60px 20px; font-family:Arial, sans-serif;">
+  <div style="max-width:1100px; margin:auto; text-align:center;">
+    <h2 style="font-size:32px; margin-bottom:10px; color:#222;">Our Services</h2>
+    <p style="font-size:16px; color:#666; margin-bottom:40px;">Guidance, healing, and spiritual solutions for your life journey</p>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:25px;">
+      
+      <!-- Service Card -->
+      <div style="background:white; padding:25px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition:0.3s;">
+        <img src="https://img.icons8.com/ios-filled/70/8B0000/fortune-teller.png" alt="Astrology" style="margin-bottom:15px;">
+        <h3 style="font-size:20px; color:#222; margin-bottom:10px;">Astrological Guidance</h3>
+        <p style="font-size:14px; color:#555;">Personalized horoscope readings to guide your career, marriage, and future decisions.</p>
+      </div>
+
+      <div style="background:white; padding:25px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition:0.3s;">
+        <img src="https://img.icons8.com/ios-filled/70/8B0000/prayer-beads.png" alt="Puja" style="margin-bottom:15px;">
+        <h3 style="font-size:20px; color:#222; margin-bottom:10px;">Puja & Rituals</h3>
+        <p style="font-size:14px; color:#555;">Powerful pujas and remedies to remove negative energies and bring prosperity.</p>
+      </div>
+
+      <div style="background:white; padding:25px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition:0.3s;">
+        <img src="https://img.icons8.com/ios-filled/70/8B0000/chakra.png" alt="Healing" style="margin-bottom:15px;">
+        <h3 style="font-size:20px; color:#222; margin-bottom:10px;">Spiritual Healing</h3>
+        <p style="font-size:14px; color:#555;">Energy balancing and spiritual healing practices for peace and clarity.</p>
+      </div>
+
+      <div style="background:white; padding:25px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition:0.3s;">
+        <img src="https://img.icons8.com/ios-filled/70/8B0000/crystal-ball.png" alt="Future Prediction" style="margin-bottom:15px;">
+        <h3 style="font-size:20px; color:#222; margin-bottom:10px;">Future Predictions</h3>
+        <p style="font-size:14px; color:#555;">Accurate future insights with Vedic astrology and spiritual guidance.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ===== Service Section End ===== -->
+```
+
 
 <section id="about">
   <h2>About Us</h2>
@@ -431,7 +474,7 @@
   <div class="footer-bottom">
     <p>&copy; 2025 Krishna Aghori. All Rights Reserved.</p>
   </div>
-</footer>
+</footer> 
 
 
 
