@@ -6,7 +6,7 @@
 <title>Krishna Aghori - Astrologer</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
-  body { background:#100f0f; color:#333; position:relative; }
+  body { background:#ffffff; color:#333; position:relative; }
 
   /* Header */
   header {
@@ -46,35 +46,56 @@
 
   /* Hero Section */
   .hero {
-    background:url('./images/aghoridesktop.png') no-repeat center/cover;
-    height:100vh; 
-    display:flex; 
-    justify-content:center; 
-    align-items:center;
-    text-align:center; 
-    color:#fff; 
-    position:relative; 
-    padding:0 20px;
-  }
-  .hero::after {
-    content:""; 
-    position:absolute; 
-    top:0; left:0; right:0; bottom:0; 
-    background:rgba(0,0,0,0.5);
-  }
-  .hero-content { position:relative; z-index:1; max-width:800px; }
-  .hero h2 { font-size:48px; margin-bottom:20px; }
-  .hero p { font-size:20px; margin-bottom:15px; line-height:1.5; }
-  .btn {
-    background:#ffd700; 
-    padding:12px 30px; 
-    border-radius:25px; 
-    text-decoration:none; 
-    color:#000; 
-    font-weight:bold; 
-    transition:0.3s;
-  }
-  .btn:hover { background:#fff; }
+  background: url('./images/aghoridesktop.png') no-repeat center/cover;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  padding: 0 20px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+}
+
+.hero-content { 
+  position: relative; 
+  z-index: 1; 
+  max-width: 800px; 
+}
+
+.hero h2 { 
+  font-size: 48px; 
+  margin-bottom: 20px; 
+  line-height: 1.2;
+}
+
+.hero p { 
+  font-size: 20px; 
+  margin-bottom: 15px; 
+  line-height: 1.5; 
+}
+
+.btn {
+  background: #ffd700; 
+  padding: 12px 30px; 
+  border-radius: 25px; 
+  text-decoration: none; 
+  color: #000; 
+  font-weight: bold; 
+  transition: 0.3s;
+  display: inline-block;
+}
+
+.btn:hover { 
+  background: #fff; 
+}
 
   /* Sections */
   section {
@@ -253,27 +274,51 @@
 }
 
 /* Mobile: stack neatly */
-@media(max-width:768px){
-  .footer-container {
-    flex-direction:column;
-    align-items:center;
-    text-align:center;
-    gap:10px;
+@media(max-width: 768px){
+  header { 
+    flex-wrap: wrap; 
+    padding: 15px 20px; 
   }
-}
-
-
-/* Responsive */
-@media(max-width:768px){
-  .footer-container {
-    flex-direction:column;
-    text-align:center;
-    gap:20px;
+  nav { 
+    width: 100%; 
   }
+  nav ul {
+    flex-direction: column; 
+    display: none; 
+    width: 100%; 
+    background: #535353; 
+    padding: 10px 0;
+  }
+  nav ul li { 
+    margin: 10px 0; 
+    text-align: center; 
+  }
+  .hamburger { 
+    display: flex; 
+  }
+
   .hero {
-    background:url('./images/aghori.png') no-repeat center/cover;}
+    background: url('./images/aghori-mobile.png') no-repeat center/cover; /* Mobile image */
+    height: 90vh; /* slightly smaller */
+  }
+  .hero h2 { font-size: 36px; }
+  .hero p { font-size: 18px; }
+  section { padding: 60px 20px; }
+  section h2 { font-size: 28px; }
+  .gallery img { height: auto; }
 }
 
+/* Small phones */
+@media(max-width: 480px){
+  .hero {
+    background: url('./images/aghori-mobile.png') no-repeat center/cover; /* Mobile image */
+    height: 85vh;
+  }
+  .hero h2 { font-size: 28px; }
+  .hero p { font-size: 16px; }
+  .btn { padding: 10px 20px; font-size: 14px; }
+  section h2 { font-size: 24px; }
+}
 
   /* WhatsApp Button */
   .whatsapp-button {
@@ -365,7 +410,7 @@
 </section>
 
 
-<!-- ===== Service Section Start ===== -->
+<!-- ===== d Section Start ===== -->
 <section id="services" style="background:#202120; padding:60px 20px; font-family:Arial, sans-serif;">
   <div style="max-width:1100px; margin:auto; text-align:center;">
     <h2 style="font-size:32px; margin-bottom:10px; color:#222;">Our Services</h2>
@@ -490,6 +535,39 @@ const navLinks = document.getElementById('nav-links');
 hamburger.addEventListener('click', () => {
   navLinks.style.display = navLinks.style.display === "flex" ? "none" : "flex";
 });
+const hero = document.getElementById("hero");
+
+  // Desktop (wide banners)
+  const desktopImages = [
+    "./images/aghoridesktop.png",
+    "./images/dbg1.png",
+    
+  ];
+
+  // Mobile (1920x1020 type)
+  const mobileImages = [
+    "./images/mbg1.png",
+    "./images/mbg2.png",
+    "./images/mbg3.png",
+    "./images/mbg4.png",
+    "./images/mbg5.png",
+    "./images/mbg6.png",
+    "./images/mbg7.png",
+    "./images/mbg8.png",
+    "./images/mbg9.png"
+  ];
+
+  // Decide set based on screen width
+  let images = window.innerWidth <= 768 ? mobileImages : desktopImages;
+
+  let i = 0;
+  function changeBg() {
+    hero.style.backgroundImage = `url(${images[i]})`;
+    i = (i + 1) % images.length;
+  }
+
+  changeBg(); // initial
+  setInterval(changeBg, 15000);
 </script>
 
 </body>
